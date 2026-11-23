@@ -141,6 +141,10 @@ examples of adding popularly requested plugins.
 
 ### Navigation
 
+In Normal mode, `Ctrl-d` and `Ctrl-u` centre after half-page moves, `n` and `N` reveal and centre search matches, and `Ctrl-o` and `Ctrl-i` centre after moving through the jumplist. Counts still work. Ordinary movement uses `scrolloff=0`.
+
+With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type definition) and `grr` (references) centre a single destination immediately or centre the location selected in Telescope. The symbol pickers `gO` and `gW` also centre the selected symbol. `grD` centres a single declaration and opens quickfix for multiple declarations.
+
 `Ctrl-h/j/k/l` moves left/down/up/right between Neovim splits in Normal mode and in `:terminal`. At the edge of the editor, `vim-tmux-navigator` moves focus into the adjacent tmux pane. The same keys work from shell panes. At the outer edge, focus stays put.
 
 Split dividers, including the NvimTree divider, use the same muted grey as line numbers.
