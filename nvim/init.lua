@@ -554,6 +554,7 @@ do
     gh 'nvim-lua/plenary.nvim',
     gh 'nvim-telescope/telescope.nvim',
     gh 'nvim-telescope/telescope-ui-select.nvim',
+    gh 'jmacadie/telescope-hierarchy.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
@@ -573,6 +574,14 @@ do
     -- pickers = {}
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
+      hierarchy = {
+        initial_mode = 'insert',
+        initial_multi_expand = true,
+        filter_mode = true,
+        filter_include_children = false,
+        -- Ctrl-M is Enter in a terminal. Keep Telescope's jump-to-selection mapping.
+        mappings = { i = { ['<c-m>'] = false } },
+      },
     },
   }
 
@@ -592,6 +601,8 @@ do
   vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
   vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
+  vim.keymap.set('n', '<leader>si', '<cmd>Telescope hierarchy incoming_calls<CR>', { desc = '[S]earch [I]ncoming calls' })
+  vim.keymap.set('n', '<leader>so', '<cmd>Telescope hierarchy outgoing_calls<CR>', { desc = '[S]earch [O]utgoing calls' })
   vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
 
   -- Override default behavior and theme when searching
