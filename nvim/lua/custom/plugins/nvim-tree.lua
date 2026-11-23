@@ -32,7 +32,6 @@ require('nvim-tree').setup {
   update_focused_file = { enable = true },
   renderer = {
     highlight_git = 'name',
-    -- Keep file-type glyphs but let the monochrome theme supply their colour.
-    icons = { web_devicons = { file = { color = false } } },
+    icons = { show = { file = false, folder = false } },
   },
 }

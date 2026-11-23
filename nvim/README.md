@@ -165,9 +165,7 @@ If you resize the tree sidebar, it keeps your chosen width when you open a file.
 Use `h` and `l` to open and close directories.
 Press `g?` inside the tree to see all mappings.
 
-The `monochrome` theme gives NvimTree monochrome filenames and icons while retaining coloured Git status icons and filenames.
-File-type icon colours are disabled through NvimTree's configuration;
-Tthe remaining colours use its documented highlight groups in [`colors/monochrome.lua`](colors/monochrome.lua).
+NvimTree hides file and folder icons. Folder arrows show which directories are expanded, and the `monochrome` theme retains coloured Git status icons and filenames.
 
 ### Symbol outline
 
