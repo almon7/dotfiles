@@ -147,6 +147,8 @@ With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type de
 
 With a language server that supports call hierarchy, `Space s i` searches incoming calls and `Space s o` searches outgoing calls. To see how `chat` reaches `C`, put the cursor on the definition of `C`, press `Space s i` and type `chat`. Select an intermediate caller and press `Enter` to open the line where it makes the call. [Telescope Hierarchy usage](https://github.com/jmacadie/telescope-hierarchy.nvim#usage)
 
+Press `Ctrl-g` on a result to see its file in NvimTree. Press `Ctrl-g` again in the tree to return to the same filter, expanded branches and selected call. Press `Enter` to open that call site in the original editor split. NvimTree can change its root to show the selected file.
+
 `Ctrl-h/j/k/l` moves left/down/up/right between Neovim splits in Normal mode and in `:terminal`. At the edge of the editor, `vim-tmux-navigator` moves focus into the adjacent tmux pane. The same keys work from shell panes. At the outer edge, focus stays put.
 
 Split dividers, including the NvimTree divider, use the same muted grey as line numbers.

@@ -561,6 +561,32 @@ do
   -- NOTE: You can install multiple plugins at once
   vim.pack.add(telescope_plugins)
 
+  local function reveal_call_file(prompt_bufnr)
+    return function()
+      local entry = require('telescope.actions.state').get_selected_entry()
+      if not entry then return end
+      local picker_mode = vim.api.nvim_get_mode().mode == 'i' and 'insert' or 'normal'
+      require('telescope.actions').close(prompt_bufnr)
+      local editor_win = vim.api.nvim_get_current_win()
+      require('nvim-tree.api').tree.find_file { buf = entry.filename, open = true, focus = true, update_root = true }
+      if vim.bo.filetype ~= 'NvimTree' then return end
+
+      local tree_buf = vim.api.nvim_get_current_buf()
+      vim.keymap.set('n', '<C-g>', function()
+        if vim.fn.win_gotoid(editor_win) == 1 then
+          require('telescope.builtin').resume { initial_mode = picker_mode }
+        else
+          vim.notify('The editor window for this call hierarchy has closed.', vim.log.levels.WARN)
+        end
+      end, { buffer = tree_buf, desc = 'Return to call hierarchy' })
+      vim.api.nvim_create_autocmd('BufLeave', {
+        buffer = tree_buf,
+        once = true,
+        callback = function() vim.keymap.del('n', '<C-g>', { buffer = tree_buf }) end,
+      })
+    end
+  end
+
   -- See `:help telescope` and `:help telescope.setup()`
   require('telescope').setup {
     -- You can put your default mappings / updates / etc. in here
@@ -579,8 +605,12 @@ do
         initial_multi_expand = true,
         filter_mode = true,
         filter_include_children = false,
-        -- Ctrl-M is Enter in a terminal. Keep Telescope's jump-to-selection mapping.
-        mappings = { i = { ['<c-m>'] = false } },
+        cache_picker = { limit_entries = -1 }, -- Keep every call when returning from NvimTree.
+        mappings = {
+          -- Ctrl-M is Enter in a terminal. Keep Telescope's jump-to-selection mapping.
+          i = { ['<c-m>'] = false, ['<c-g>'] = reveal_call_file },
+          n = { ['<c-g>'] = reveal_call_file },
+        },
       },
     },
   }
