@@ -200,7 +200,7 @@ do
   --  See `:help vim.keymap.set()`
 
   -- Run the native motion first so a count such as 3<C-o> still goes back three jumps before zz centres the cursor.
-  for _, key in ipairs { '<C-d>', '<C-u>', '<C-o>', '<C-i>' } do
+  for _, key in ipairs { 'j', 'k', '<C-d>', '<C-u>', '<C-o>', '<C-i>' } do
     vim.keymap.set('n', key, key .. 'zz')
   end
   for _, key in ipairs { 'n', 'N' } do
