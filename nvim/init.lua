@@ -610,6 +610,8 @@ do
         filter_mode = true,
         filter_include_children = false,
         cache_picker = { limit_entries = -1 }, -- Keep every call when returning from NvimTree.
+        layout_strategy = 'vertical',
+        layout_config = { width = { padding = 0 }, height = { padding = 0 }, preview_cutoff = 20 },
         mappings = {
           -- Ctrl-M is Enter in a terminal. Keep Telescope's jump-to-selection mapping.
           i = { ['<c-m>'] = false, ['<c-g>'] = reveal_call_file },
