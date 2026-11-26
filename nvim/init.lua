@@ -199,6 +199,7 @@ do
   -- [[ Basic Keymaps ]]
   --  See `:help vim.keymap.set()`
 
+  -- Run the native motion first so a count such as 3<C-o> still goes back three jumps before zz centres the cursor.
   for _, key in ipairs { '<C-d>', '<C-u>', '<C-o>', '<C-i>' } do
     vim.keymap.set('n', key, key .. 'zz')
   end
@@ -561,6 +562,7 @@ do
   -- NOTE: You can install multiple plugins at once
   vim.pack.add(telescope_plugins)
 
+  -- telescope-hierarchy calls reveal_call_file when the picker opens and binds the returned function to Ctrl-g.
   local function reveal_call_file(prompt_bufnr)
     return function()
       local entry = require('telescope.actions.state').get_selected_entry()
@@ -573,6 +575,7 @@ do
 
       local tree_buf = vim.api.nvim_get_current_buf()
       vim.keymap.set('n', '<C-g>', function()
+        -- Resume from the original editor split so Enter opens the selected call there.
         if vim.fn.win_gotoid(editor_win) == 1 then
           require('telescope.builtin').resume { initial_mode = picker_mode }
         else
@@ -602,6 +605,7 @@ do
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
       hierarchy = {
         initial_mode = 'insert',
+        -- Expand several levels so the filter can find indirect callers and callees as soon as the picker opens.
         initial_multi_expand = true,
         filter_mode = true,
         filter_include_children = false,

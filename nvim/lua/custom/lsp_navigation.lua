@@ -16,7 +16,11 @@ local function centre_selection()
 end
 
 local function pick_locations(list)
-  local opts = { attach_mappings = centre_selection }
+  local opts = {
+    attach_mappings = centre_selection,
+    layout_strategy = 'vertical',
+    layout_config = { width = { padding = 0 }, height = { padding = 0 }, preview_cutoff = 20 },
+  }
   local conf = require('telescope.config').values
   require('telescope.pickers')
     .new(opts, {
@@ -40,9 +44,11 @@ local function locations(method, title)
     local file = vim.api.nvim_buf_get_name(buf)
     local cursor = vim.api.nvim_win_get_cursor(win)
     local function on_list(list)
+      -- Ignore a late LSP reply if the user has moved since requesting the jump.
       if vim.api.nvim_get_current_win() ~= win or vim.api.nvim_get_current_buf() ~= buf or not vim.deep_equal(vim.api.nvim_win_get_cursor(win), cursor) then
         return
       end
+      -- Skip the starting line so grr can jump directly when only one other reference remains.
       if method == 'references' then list.items = vim.tbl_filter(function(item) return item.filename ~= file or item.lnum ~= cursor[1] end, list.items) end
       if #list.items == 0 then
         vim.notify('No ' .. title:lower() .. ' found')

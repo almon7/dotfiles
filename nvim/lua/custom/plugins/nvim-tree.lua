@@ -12,6 +12,7 @@ require('nvim-tree').setup {
       -- Skip the root so h cannot collapse the whole tree.
       if not node or not node.parent then return end
       if node.open then
+        -- Clear nested folders' expansion state so they stay closed when the parent reopens.
         api.node.collapse(node)
       else
         api.node.navigate.parent()
@@ -32,6 +33,7 @@ require('nvim-tree').setup {
   update_focused_file = { enable = true },
   renderer = {
     highlight_git = 'name',
+    -- NvimTree controls folder arrows and Git icons separately, so both stay visible.
     icons = { show = { file = false, folder = false } },
   },
 }

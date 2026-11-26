@@ -143,7 +143,7 @@ examples of adding popularly requested plugins.
 
 In Normal mode, `Ctrl-d` and `Ctrl-u` centre after half-page moves, `n` and `N` reveal and centre search matches, and `Ctrl-o` and `Ctrl-i` centre after moving through the jumplist. Counts still work. Ordinary movement uses `scrolloff=0`.
 
-With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type definition) and `grr` (references) centre a single destination immediately or centre the location selected in Telescope. The symbol pickers `gO` and `gW` also centre the selected symbol. `grD` centres a single declaration and opens quickfix for multiple declarations.
+With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type definition) and `grr` (references) jump to and centre a single destination. For multiple destinations, Telescope fills the editor and shows the source preview above the full-width results when at least 20 rows are available. Press `Enter` to open and centre the selected location. The symbol pickers `gO` and `gW` also centre the selected symbol. `grD` centres a single declaration and opens quickfix for multiple declarations.
 
 With a language server that supports call hierarchy, `Space s i` searches incoming calls and `Space s o` searches outgoing calls. To see how `chat` reaches `C`, put the cursor on the definition of `C`, press `Space s i` and type `chat`. Select an intermediate caller and press `Enter` to open the line where it makes the call. [Telescope Hierarchy usage](https://github.com/jmacadie/telescope-hierarchy.nvim#usage)
 
