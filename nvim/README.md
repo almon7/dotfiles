@@ -145,6 +145,8 @@ In Normal mode, `Ctrl-d` and `Ctrl-u` centre after half-page moves, `n` and `N` 
 
 With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type definition) and `grr` (references) jump to and centre a single destination. For multiple destinations, Telescope fills the editor and shows the source preview above the full-width results when at least 20 rows are available. Press `Enter` to open and centre the selected location. The symbol pickers `gO` and `gW` also centre the selected symbol. `grD` centres a single declaration and opens quickfix for multiple declarations.
 
+In Python, press `gri` on a protocol method call to see compatible implementations, including production adapters and test doubles that satisfy the protocol without inheriting from it.
+
 With a language server that supports call hierarchy, `Space s i` searches incoming calls and `Space s o` searches outgoing calls. To see how `chat` reaches `C`, put the cursor on the definition of `C`, press `Space s i` and type `chat`. Select an intermediate caller and press `Enter` to open the line where it makes the call. [Telescope Hierarchy usage](https://github.com/jmacadie/telescope-hierarchy.nvim#usage)
 
 Press `Ctrl-g` on a result to see its file in NvimTree. Press `Ctrl-g` again in the tree to return to the same filter, expanded branches and selected call. Press `Enter` to open that call site in the original editor split. NvimTree can change its root to show the selected file.

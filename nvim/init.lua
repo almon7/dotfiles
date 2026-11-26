@@ -773,7 +773,7 @@ do
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- MINE. Docs on ty and ruff websites
-    ty = {},
+    basedpyright = {},
     ruff = {
       on_attach = function(client)
         client.server_capabilities.hoverProvider = false
