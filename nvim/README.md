@@ -141,7 +141,7 @@ examples of adding popularly requested plugins.
 
 ### Navigation
 
-In Normal mode, `Ctrl-d` and `Ctrl-u` centre after half-page moves, `n` and `N` reveal and centre search matches, and `Ctrl-o` and `Ctrl-i` centre after moving through the jumplist. Counts still work. Ordinary movement uses `scrolloff=0`.
+In Normal mode, `j` and `k` centre after moving by line, `Ctrl-d` and `Ctrl-u` centre after half-page moves, `n` and `N` reveal and centre search matches, and `Ctrl-o` and `Ctrl-i` centre after moving through the jumplist. Counts still work. The scroll margin remains `scrolloff=0`.
 
 With an LSP attached, `grd` (definition), `gri` (implementation), `grt` (type definition) and `grr` (references) jump to and centre a single destination. For multiple destinations, Telescope fills the editor and shows the source preview above the full-width results when at least 20 rows are available. Press `Enter` to open and centre the selected location. The symbol pickers `gO` and `gW` also centre the selected symbol. `grD` centres a single declaration and opens quickfix for multiple declarations.
 
