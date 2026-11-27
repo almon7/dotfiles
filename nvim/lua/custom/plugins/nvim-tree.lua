@@ -31,6 +31,8 @@ require('nvim-tree').setup {
   actions = { open_file = { resize_window = false } },
   -- Follow buffer changes while retaining the current tree root.
   update_focused_file = { enable = true },
+  -- Show gitignored files such as .env, which the default filter hides; I toggles them off.
+  filters = { git_ignored = false },
   renderer = {
     highlight_git = 'name',
     -- NvimTree controls folder arrows and Git icons separately, so both stay visible.
