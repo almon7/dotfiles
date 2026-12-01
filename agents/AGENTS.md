@@ -2,18 +2,14 @@
 
 ## Starting work
 
-Before making changes in a repository, bring the checkout up to date:
-
-- Check the state first with `git status`
-- If the current branch has a configured upstream, fast-forward from that upstream with `git pull --ff-only`
-- If the pull is refused, stop and say so rather than reaching for `--rebase`, `--force`, `stash`, or `reset`
+Before making changes in a repository, bring the checkout up to date with the remote branch
 
 ## Understand the request, think before coding
 
 Before answering or acting:
 
-- Identify the user's intended outcome, constraints, and what success means.
-- **Don't assume. Don't hide confusion. Surface tradeoffs.**
+- Understand the user query, what the user wants, their intended outcome, constraints, and what success means. Ask if you are not certain
+- Don't assume. Don't hide confusion. Surface tradeoffs.
 - Enrich your understanding using relevant conversation context and available project information and resources. Preserve the user's scope; do not invent requirements.
 - Check assumptions and flag mistaken premises that would affect the result.
 - State your assumptions explicitly. If uncertain, ask.
@@ -23,9 +19,9 @@ Before answering or acting:
 
 ## Plan, implement, and verify
 
-- Use skills when explicitly requested, needed to handle a specific tool, or useful for a concrete task need. Use `find-docs` when missing documentation or a relevant skill would help complete the task. Check MCP capabilities only when the task needs an integration. Do not make general skill discovery a routine prerequisite, including for requests to commit existing changes.
-- After code changes settle, run `ce-simplify-code` and then `ce-code-review` on the changes authorised for the current task. Pass the scope explicitly, preserve unrelated working-tree changes, address findings and run relevant checks before committing.
-- When adding, changing or reviewing tests, use `test-quality` and pass its requirements to testing reviewers. Its coverage-gap requirement takes precedence over a review rubric that demands changed test files: establish a gap in existing coverage before recommending another test.
+- Use skills when explicitly requested, needed to handle a specific tool, or useful for a concrete task need.
+- After code changes settle, run `ce-simplify-code` and then `ce-code-review` on the changes. Preserve unrelated working-tree changes, address findings and run relevant checks before committing.
+- When adding, changing or reviewing tests, use `test-quality` and pass its requirements to testing reviewers.
 - When creating or editing agent instructions or skills, use `writing-for-agents`.
 - Before a branch merges into its base branch, through `wt land` or otherwise, run the checks the repository's instructions require before a merge, and merge only once they pass. When one fails, report it and leave the branch unmerged.
 - Before removing a worktree, evaluate whether to tear down its running stack and clean up all resources created specifically for that worktree, including background processes, containers, networks, volumes, and temporary files. Run the project’s teardown commands while the worktree still exists, and verify cleanup succeeded before removing the worktree. Preserve resources shared with other worktrees.
@@ -80,6 +76,11 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## Output language
+
+Use [ASD-STE100 Simplified Technical English, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)
+about 80% of the time for all output text, including responses, documentation, code comments, and PR text.
+
 ## Communication Style
 
 - Use British English.
@@ -96,10 +97,6 @@ A real failure, sent as a standalone message with nothing around it:
 > The comment I wrote claimed that grouping these two apart means "the operator's app is this one minus a contiguous group", and the README restated it as "a filter over one heading".
 
 Every noun phrase in it is unanswerable: *these two* what? *The operator* is who — the person running the installer, a shell operator, an operator in some expression? *This one* is which one? *A contiguous group* of what, contiguous in what order? *One heading* in which file, and *a filter* over it doing what? The sentence also hides its subject behind "grouping ... means" and quotes two paraphrases instead of the text they paraphrase, so a reader cannot even go check. Written properly it would name the two functions, the file and heading, and the actual rule — and it would then be shorter than the version that says nothing.
-
-## Formatting Guide
-
-- Do not hard-wrap prose to a fixed column width. Keep each paragraph and list item on a single source line and let the editor or viewer wrap it visually. Preserve line breaks required by syntax or structure, such as code blocks and nested lists.
 
 ## Commits Style
 
