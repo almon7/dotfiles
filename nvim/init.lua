@@ -786,6 +786,7 @@ do
     -- pyright = {},
     -- tsc = {},
     ts_ls = {},
+    cssls = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
     --    https://github.com/mrcjkb/rustaceanvim
