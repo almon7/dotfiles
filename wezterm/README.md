@@ -49,7 +49,7 @@ Option-key composition settings are for macOS. On Linux, use Alt for Meta shortc
 
 Press `Cmd-Shift-F` (`Super-Shift-F` on Linux) to open WezTerm's typeface picker. Use the arrow keys and Enter to choose JetBrains Mono, Intel One Mono or Atkinson Hyperlegible Mono; Escape cancels without changing the font.
 
-The selection changes the current WezTerm window, including every tab and pane running a shell, tmux or Neovim, locally or over SSH. Font size and other window overrides remain unchanged. Other windows keep their fonts, and new windows start with JetBrains Mono.
+The selection changes the current WezTerm window, including every tab and pane running a shell, tmux or Neovim, locally or over SSH. Font size and other window overrides remain unchanged. Other windows keep their fonts, and new windows start with JetBrains Mono. Programming ligatures are disabled for all three fonts.
 
 On macOS, `./install.sh wezterm` installs all three Nerd Font families: `JetBrainsMono Nerd Font`, `IntoneMono Nerd Font` and `AtkynsonMono Nerd Font`. On Linux, install those fonts manually on the machine running WezTerm. Nerd Font variants preserve the configuration's icons.
 
