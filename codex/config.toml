@@ -15,4 +15,4 @@ mcp_oauth_refresh_coordination = false
 # Terminal interface
 [tui]
 vim_mode_default = true
-mouse_scroll_speed = 10.0
+# Leave mouse_scroll_speed unset to scroll one row per wheel event.
