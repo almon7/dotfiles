@@ -161,7 +161,7 @@ Split dividers, including the NvimTree divider, use the same muted grey as line 
 
 ### File position
 
-The status line shows the current line number. When the Git branch is visible, it appears by name, for example `dev`. In Normal mode, the mode label and search-count/line-number block have a muted grey background that matches the split dividers.
+The status line starts with the filename and shows the current line number on the right. When the Git branch is visible, it appears by name, for example `dev`. The search count and line number use the same muted grey background in every mode.
 
 A small grey `▪` at the right edge tracks the cursor’s position in the active file. The square uses the line-number colour. Run `:lua MiniMap.toggle()` to hide or show it in the current tab.
 

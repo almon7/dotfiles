@@ -1,4 +1,4 @@
--- Normal .1729-px/app/common/athena_chat.py ce1bdbf (detached) Diff ~4 W4 47
+-- .1729-px/app/common/athena_chat.py ce1bdbf (detached) Diff ~4 W4 47
 -- File type, size and LSP counts are omitted.
 local M = {}
 local statusline = require 'mini.statusline'
@@ -62,8 +62,6 @@ function M.setup()
     use_icons = vim.g.have_nerd_font,
     content = {
       active = function()
-        -- Abbreviate the mode below 120 columns.
-        local mode, mode_hl = statusline.section_mode { trunc_width = 120 }
         -- Non-zero buffer changes against Git's staging area, not the PR total; hide below 120 columns.
         local diff = ''
         if vim.b.gitsigns_status and vim.b.gitsigns_status ~= '' then
@@ -71,12 +69,11 @@ function M.setup()
         end
         local info = { git_head(), diff, diagnostics() }
         local groups = {
-          { hl = mode_hl, strings = { mode } },
           { hl = 'MiniStatuslineFilename', strings = { filename() } },
           { hl = 'MiniStatuslineDevinfo', strings = info },
           { hl = 'MiniStatuslineFileinfo', strings = { file_format() } },
           -- Show search counts while highlighting is active at 75+ columns.
-          { hl = mode_hl, strings = { statusline.section_searchcount { trunc_width = 75 }, '%l' } },
+          { hl = 'StatusLine', strings = { statusline.section_searchcount { trunc_width = 75 }, '%l' } },
         }
         -- Measure without padding or truncation, dropping diff then Git before shortening the filename.
         local width = vim.o.laststatus == 3 and vim.o.columns or vim.api.nvim_win_get_width(0)
@@ -88,8 +85,7 @@ function M.setup()
           end
           info[index] = ''
         end
-        table.insert(groups, 2, '%<')
-        table.insert(groups, 4, '%=')
+        table.insert(groups, 2, '%=')
         return statusline.combine_groups(groups)
       end,
       -- Inactive windows show only the filename and unsaved/read-only markers.
