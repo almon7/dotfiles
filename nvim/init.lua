@@ -142,7 +142,8 @@ do
   --  See `:help 'clipboard'`
   -- vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
-  -- Enable break indent
+  -- Scroll sideways by default and indent continuation rows when wrapping is on.
+  vim.o.wrap = false
   vim.o.breakindent = true
 
   -- Enable undo/redo changes even after closing and reopening a file
@@ -206,6 +207,8 @@ do
   for _, key in ipairs { 'n', 'N' } do
     vim.keymap.set('n', key, key .. 'zvzz')
   end
+
+  vim.keymap.set('n', '<leader>tl', '<cmd>setlocal wrap!<CR>', { desc = '[T]oggle [l]ine wrap' })
 
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
